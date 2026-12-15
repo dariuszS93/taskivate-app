@@ -6,7 +6,7 @@ The current prototype shows a sample task list, lets you mark tasks complete or 
 
 ## Development setup
 
-The project uses Expo SDK 58, React Native, TypeScript, Expo Router, and npm. Use Node.js 22.13 or newer in the 22.x series. [Expo SDK 58 compatibility](https://docs.expo.dev/versions/v58.0.0/#each-expo-sdk-version-depends-on-a-react-native-version)
+The project uses Expo SDK 58, React Native, TypeScript, Expo Router, and npm. CI uses Node.js 24 LTS. Use Node.js 24.3 or later in the 24.x series to match CI. Expo SDK 58 also supports Node.js 22.13 or later in the 22.x series. [Expo SDK 58 Node.js requirements](https://expo.dev/changelog/sdk-58-beta#notable-breaking-changes)
 
 ```bash
 npm ci
@@ -20,7 +20,10 @@ Open the app in Expo Go on a device with support for SDK 58. Use `npm run androi
 | `npm run lint` | Run ESLint through Expo CLI. |
 | `npm run typecheck` | Check TypeScript types. |
 | `npm test` | Run the Jest unit tests once. |
+| `npx --yes expo-doctor` | Check Expo configuration and dependency compatibility. |
 | `npm run web` | Open the web development target. |
+
+[GitHub Actions](.github/workflows/ci.yml) runs a clean install, lint, typecheck, unit tests, and Expo Doctor for pull requests targeting `main` and pushes to `main`.
 
 ## Project docs
 
