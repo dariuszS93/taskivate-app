@@ -1,5 +1,15 @@
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
+## Product and collaboration
+
+- Keep the MVP local-first. Users should be able to manage tasks offline without accounts or backend infrastructure. Require only a title when creating a task.
+- Work in small, focused feature branches and PRs. Check Git status before editing and preserve existing work.
+- For significant changes, review the implementation and agree on scope and trade-offs before coding. An explicit implementation request authorizes that scope.
+- Explain new dependencies and important architectural decisions. Record agreed decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
+- Get explicit approval before committing, pushing, merging, changing GitHub settings or repository visibility, or changing project licensing.
+- Check third-party licenses before introducing packages or assets. Track the origin of external assets and their usage terms.
+- Update the relevant documentation when behavior, setup, or product direction changes. Use [README.md](README.md) as the entry point.
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
@@ -21,7 +31,7 @@ npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Run `npm run lint` and `npm run typecheck` before declaring any task done. Run relevant unit tests with `npm test`.
 
 ## Navigation & Routing
 
