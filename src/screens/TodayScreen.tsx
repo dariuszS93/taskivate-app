@@ -2,8 +2,8 @@ import { TaskList } from "@/features/tasks/components/TaskList";
 import { initialTasks } from "@/features/tasks/data/initialTasks";
 import { Task } from "@/features/tasks/types/task.types";
 import {
-    countCompletedTasks,
-    toggleTaskCompletion,
+  countCompletedTasks,
+  toggleTaskCompletion,
 } from "@/features/tasks/utils/task.utils";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
