@@ -23,7 +23,7 @@ Open the app in Expo Go on a device with support for SDK 58. Use `npm run androi
 | `npx --yes expo-doctor` | Check Expo configuration and dependency compatibility. |
 | `npm run web` | Start the web development target. The task screen requires additional [SQLite web setup](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/#web-setup). |
 
-[GitHub Actions](.github/workflows/ci.yml) runs a clean install, lint, typecheck, unit tests, and Expo Doctor for pull requests targeting `main` and pushes to `main`.
+[GitHub Actions](.github/workflows/ci.yml) runs a clean install, lint, typecheck, unit tests, and Expo Doctor for pull requests targeting `main` and pushes to `main`. Expo Doctor findings appear as advisory warnings in CI.
 
 ## Project docs
 
