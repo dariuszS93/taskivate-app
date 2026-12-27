@@ -2,7 +2,7 @@
 
 Taskivate is a mobile task manager for capturing tasks quickly, seeing what needs attention today and tracking progress. The MVP aims to work offline without an account.
 
-The current prototype shows a sample task list, lets you mark tasks complete or reopen them, and updates the completion count. Task creation and persistent storage are the next product milestone.
+On Android and iOS, you can add a task with just a title, mark it complete, or reopen it. The list and completion status are stored in SQLite on the device and restored after a restart. Editing and deleting tasks are the next MVP milestones.
 
 ## Development setup
 
@@ -21,9 +21,9 @@ Open the app in Expo Go on a device with support for SDK 58. Use `npm run androi
 | `npm run typecheck` | Check TypeScript types. |
 | `npm test` | Run the Jest unit tests once. |
 | `npx --yes expo-doctor` | Check Expo configuration and dependency compatibility. |
-| `npm run web` | Open the web development target. |
+| `npm run web` | Start the web development target. The task screen requires additional [SQLite web setup](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/#web-setup). |
 
-[GitHub Actions](.github/workflows/ci.yml) runs a clean install, lint, typecheck, unit tests, and Expo Doctor for pull requests targeting `main` and pushes to `main`.
+[GitHub Actions](.github/workflows/ci.yml) runs a clean install, lint, typecheck, unit tests, and Expo Doctor for pull requests targeting `main` and pushes to `main`. Expo Doctor findings appear as advisory warnings in CI.
 
 ## Project docs
 

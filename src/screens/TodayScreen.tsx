@@ -1,42 +1,145 @@
 import { TaskList } from "@/features/tasks/components/TaskList";
-import { initialTasks } from "@/features/tasks/data/initialTasks";
+import {
+  insertTask,
+  loadTasks,
+  toggleStoredTask,
+} from "@/features/tasks/data/task.storage";
 import { Task } from "@/features/tasks/types/task.types";
 import {
   countCompletedTasks,
   toggleTaskCompletion,
 } from "@/features/tasks/utils/task.utils";
-import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSQLiteContext } from "expo-sqlite";
+import { useEffect, useRef, useState } from "react";
+import {
+  Button,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export function TodayScreen() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const db = useSQLiteContext();
+  const [tasks, setTasks] = useState<Task[] | null>(null);
+  const [title, setTitle] = useState("");
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [saveError, setSaveError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const writeInProgress = useRef(false);
 
-  const handleToggleTask = (id: string) => {
-    setTasks((currentTask) => toggleTaskCompletion(currentTask, id));
-  };
+  useEffect(() => {
+    let active = true;
 
-  const completedCount = countCompletedTasks(tasks);
+    loadTasks(db)
+      .then((savedTasks) => {
+        if (active) setTasks(savedTasks);
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [db, loadAttempt]);
+
+  async function save(change: () => Promise<void>, errorMessage: string) {
+    if (writeInProgress.current) return;
+
+    writeInProgress.current = true;
+    setIsSaving(true);
+    setSaveError("");
+
+    try {
+      await change();
+    } catch {
+      setSaveError(errorMessage);
+    } finally {
+      writeInProgress.current = false;
+      setIsSaving(false);
+    }
+  }
+
+  function handleAddTask() {
+    if (!title.trim()) return;
+
+    void save(async () => {
+      const task = await insertTask(db, title);
+      setTasks((currentTasks) => [...(currentTasks ?? []), task]);
+      setTitle("");
+    }, "Failed to save the new task. Please try again.");
+  }
+
+  function handleToggleTask(id: string) {
+    void save(async () => {
+      await toggleStoredTask(db, id);
+      setTasks((current) => toggleTaskCompletion(current ?? [], id));
+    }, "Could not update the task. Please try again.");
+  }
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.header}>
           <Text style={styles.appName}>Taskivate</Text>
           <Text style={styles.title}>Today </Text>
-          <Text style={styles.subtitle}>
-            {completedCount} of {tasks.length} tasks completed
-          </Text>
+          {tasks !== null && (
+            <Text style={styles.subtitle}>
+              {countCompletedTasks(tasks)} of {tasks.length} tasks completed
+            </Text>
+          )}
         </View>
 
         <View style={styles.taskList}>
-          <TaskList tasks={tasks} onToggle={handleToggleTask} />
+          {loadError ? (
+            <>
+              <Text>Could not load tasks.</Text>
+              <Button
+                title="Retry"
+                onPress={() => {
+                  setLoadError(false);
+                  setLoadAttempt((attempt) => attempt + 1);
+                }}
+              />
+            </>
+          ) : tasks === null ? (
+            <Text>Loading tasks...</Text>
+          ) : (
+            <>
+              <TextInput
+                accessibilityLabel="Task title"
+                placeholder="Task title"
+                value={title}
+                onChangeText={setTitle}
+                editable={!isSaving}
+                returnKeyType="done"
+                onSubmitEditing={handleAddTask}
+                style={styles.titleInput}
+              />
+              <Button
+                title="Add Task"
+                disabled={isSaving || !title.trim()}
+                onPress={handleAddTask}
+              />
+              {saveError ? (
+                <Text accessibilityRole="alert">{saveError}</Text>
+              ) : null}
+              {tasks.length === 0 ? (
+                <Text style={styles.subtitle}>No tasks yet.</Text>
+              ) : (
+                <TaskList tasks={tasks} onToggle={handleToggleTask} />
+              )}
+            </>
+          )}
         </View>
       </ScrollView>
-
-      <Pressable style={styles.addButton}>
-        <Text style={styles.addButtonText}>+ Add task</Text>
-      </Pressable>
     </SafeAreaView>
   );
 }
@@ -95,5 +198,15 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 16,
     fontWeight: "700",
+  },
+  titleInput: {
+    minHeight: 48,
+    marginBottom: 8,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: "#D1D5DB",
+    borderRadius: 8,
+    backgroundColor: "#FFFFFF",
+    color: "#111827",
   },
 });

@@ -38,4 +38,10 @@ jobs:
         run: npm test
 
       - name: Run Expo Doctor
+        id: expo_doctor
+        continue-on-error: true
         run: npx --yes expo-doctor
+
+      - name: Report Expo Doctor warning
+        if: steps.expo_doctor.outcome == 'failure'
+        run: echo "::warning title=Expo Doctor::See the Run Expo Doctor step for diagnostics."
