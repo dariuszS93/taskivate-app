@@ -4,7 +4,7 @@ Taskivate helps users capture tasks quickly, see what is due and track progress.
 
 ## Core MVP
 
-1. **Create and save tasks.** Require only a title. Save tasks and completion changes locally so they survive a restart.
+1. **Create and save tasks (implemented).** Require only a title. Save tasks and completion changes locally so they survive a restart.
 2. **Edit and delete tasks.** Let users correct details and remove tasks they no longer need.
 3. **Add optional details.** Support descriptions, notes, due dates and Low, Medium or High priorities. Show priority with a label or icon as well as color.
 4. **Sort and filter.** Support sorting by due date, priority, creation date and title, with basic filters for finding tasks.
